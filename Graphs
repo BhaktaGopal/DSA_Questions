@@ -1,0 +1,124 @@
+DFS
+class Solution:
+    def dfs(self, adj):
+        # code here
+        visited = [False]*len(adj)
+        res = []
+        def check(x,visited,res):
+            if visited[x]:
+                return
+            visited[x] = True
+            res.append(x)    
+            for i in adj[x]:
+                # print(i)
+                check(i,visited,res)
+        check(0,visited,res)
+        return res
+
+BFS
+	from collections import deque
+class Solution:
+    def bfs(self, adj):
+        # code here
+        q = deque()
+        q.append(0)
+        visited = [False]*len(adj)
+        visited[0] = True
+        res = []
+        while q:
+            n= q.popleft()
+            
+            for x in adj[n]:
+                if not visited[x]:
+                    q.append(x)
+                    visited[x] = True
+            res.append(n)
+        return res
+
+
+ 
+
+DETECTING CYCLE IN A GRAPH
+UNDIRECTED
+		DFS			
+class Solution:
+    def isCycle(self, adj: list) -> bool:
+
+        visited = [False] * len(adj)
+        parent = [-1] * len(adj)
+        def dfs(x):
+            visited[x] = True
+            for node in adj[x]:
+                # Skip the parent node
+                if node == parent[x]:
+                    continue
+                # Visited neighbour means cycle
+                if visited[node]:
+                    return True
+                parent[node] = x
+                if dfs(node):
+                    return True
+            return False
+        for i in range(len(adj)):
+            if not visited[i]:
+                if dfs(i):
+                    return True
+        return False
+
+	DIRECTED
+			class Solution:
+    def isCyclic(self, adj: list[list[int]]) -> bool:
+        # code here
+        visited = [False]*len(adj)
+        in_rec = [False]*len(adj)
+        
+        def dfs(vis,node,in_rec):
+            in_rec[node],vis[node]= True,True
+            for i in adj[node]:
+                if not visited[i]:
+                    if dfs(visited,i,in_rec):
+                        return True
+                elif visited[i] and in_rec[i]:
+                    return True
+            in_rec[node]=False
+            return False
+        for i in range(len(adj)):
+            if not visited[i]:
+                if dfs(visited,i,in_rec):
+                    return True
+        return False
+            
+
+
+
+TOPOLOGICAL SORT
+Always in directed graph
+If any cycle is detected then no topological sorting is possible
+Multiple topological sorting is possible
+Nodes with least indegrees will go first
+
+from collections import deque
+class Solution:
+    def topoSort(self, V: int, edges: list[list[int]]) -> list[int]:
+        # Code here
+        adj = [[] for _ in range(V)]
+        for i,j in edges:
+            adj[i].append(j) 
+        Visited = [False]*V
+        st = deque()
+        def dfs(st,visited,adj,n):
+            visited[n] = True
+            for i in adj[n]:
+                if not visited[i]:
+                    dfs(st,visited,adj,i)
+            st.append(n)
+        for i in range(V):
+            if not Visited[i] :
+                 dfs(st,Visited,adj,i)
+        res = []
+        # print(adj)
+        while st:
+            res.append(st.pop())
+        # print(res)
+        return res
+
