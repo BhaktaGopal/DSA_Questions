@@ -1,0 +1,29 @@
+Replace Elements by Ranks
+Difficulty: Easy
+Given an array arr[] of n integers, convert it into its reduced form. In the reduced form, each element is replaced by its rank. The smallest should be replaced with 0, the second smallest with 1, and the largest is replaced with n - 1.
+
+The relative positions of the elements in the array must remain unchanged.
+For repeating elements, the element appearing earlier in the original array must be of smaller rank than the one appearing later.
+You need to modify the array in-place and do not return anything.
+Examples:
+
+Input: arr[] = [10, 40, 20]
+Output: [0, 2, 1]
+Explanation: The elements in sorted order are 10, 20, 40 and assigned ranks 0, 1, and 2 respectively.import heapq
+
+SOLUTION:
+class Solution:
+    def replaceWithRank(self, arr):
+        # code here
+        n = len(arr)
+        heap = []
+
+        for i in range(n):
+            heapq.heappush(heap, (arr[i], i))
+
+        rank = 0
+
+        while heap:
+            value, index = heapq.heappop(heap)
+            arr[index] = rank
+            rank += 1

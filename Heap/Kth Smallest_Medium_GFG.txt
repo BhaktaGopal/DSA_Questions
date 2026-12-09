@@ -1,0 +1,25 @@
+Kth Smallest
+Difficulty: Medium
+Given an integer array arr[] and an integer k, find and return the kth smallest element in the given array.
+Note: The kth smallest element is determined based on the sorted order of the array.
+
+Examples :
+
+Input: arr[] = [10, 5, 4, 3, 48, 6, 2, 33, 53, 10], k = 4
+Output: 5
+Explanation: 4th smallest element in the given array is 5.
+
+
+SOLUTION:-
+
+class Solution:
+    def kthSmallest(self, arr, k):
+        # Code here
+        arr = [-i for i in arr]
+        max_heap = []
+        for i in arr:
+            heapq.heappush(max_heap,i)
+            if len(max_heap)>k:
+                heapq.heappop(max_heap)
+        return -max_heap[0]
+            

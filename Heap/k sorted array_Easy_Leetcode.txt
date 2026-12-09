@@ -1,0 +1,33 @@
+k sorted array
+Difficulty: Easy
+Given an array of n distinct elements. Check whether the given array is a k-sorted array or not. A k-sorted array is an array where each element is at most k distance away from its target position in the sorted array. 
+Return "Yes" if the array is a k-sorted array else return "No".
+
+Examples
+
+Input: n=6, arr[] = {3, 2, 1, 5, 6, 4}, k = 2
+Output: Yes
+Explanation: Every element is at most 2 distance away from its target position in thesorted array.
+
+SOLUTION:
+
+import heapq
+
+class Solution:
+    def isKSortedArray(self, arr, n, k):
+        heap = []
+
+        for i in range(n):
+            heapq.heappush(heap, (arr[i], i))
+
+        sorted_index = 0
+
+        while heap:
+            value, original_index = heapq.heappop(heap)
+
+            if abs(original_index - sorted_index) > k:
+                return "No"
+
+            sorted_index += 1
+
+        return "Yes"
