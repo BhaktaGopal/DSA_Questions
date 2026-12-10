@@ -1,0 +1,42 @@
+There are a total of numCourses courses you have to take, labeled from 0 to numCourses - 1. You are given an array prerequisites where prerequisites[i] = [ai, bi] indicates that you must take course bi first if you want to take course ai.
+
+For example, the pair [0, 1], indicates that to take course 0 you have to first take course 1.
+Return true if you can finish all courses. Otherwise, return false.
+
+ 
+
+Example 1:
+
+Input: numCourses = 2, prerequisites = [[1,0]]
+Output: true
+Explanation: There are a total of 2 courses to take. 
+To take course 1 you should have finished course 0. So it is possible.
+
+
+SOLUTION:-
+class Solution:
+    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
+        adj= [[] for _ in range(numCourses)]
+        for i,j in prerequisites:
+            adj[j].append(i)
+        visited=[False]*numCourses
+        # parent = [-1] * len(adj)
+        in_rec = [False]*numCourses
+        def dfs(x,visited,in_rec):
+            visited[x] = True
+            in_rec[x] = True
+            for i in adj[x]:
+                if visited[i] and in_rec[i]:
+                    return False
+                elif not visited[i]:
+                    if not dfs(i,visited,in_rec):
+                        return False
+            in_rec[x] = False
+            return True
+        for x in range(numCourses):
+            if not visited[x]:
+                if not  dfs(x,visited,in_rec):
+                    return False
+        return True
+
+            
