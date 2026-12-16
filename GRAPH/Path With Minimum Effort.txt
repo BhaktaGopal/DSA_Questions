@@ -1,0 +1,54 @@
+Path With Minimum Effort
+Given a 2D array mat[][]. Find the minimum possible path cost from the top-left cell (0, 0) to the bottom-right cell by moving up, down, left, or right between adjacent cells.
+Note: The cost of a path is defined as the maximum absolute difference between the values of any two consecutive cells along that path.
+
+SOLUTION:-
+import heapq as h
+
+class Solution:
+    def minCostPath(self, mat):
+
+        m = len(mat)
+        n = len(mat[0])
+
+        dir = [(0,-1), (0,1), (1,0), (-1,0)]
+
+        dist = [[float("inf")] * n for _ in range(m)]
+        dist[0][0] = 0
+
+        q = []
+        h.heappush(q, (0, (0,0)))
+
+        while q:
+            d, src = h.heappop(q)
+
+            # Skip outdated heap entries
+            if d > dist[src[0]][src[1]]:
+                continue
+
+            # Destination reached
+            if src[0] == m-1 and src[1] == n-1:
+                return d
+
+            for i, j in dir:
+
+                ni = src[0] + i
+                nj = src[1] + j
+
+                if 0 <= ni < m and 0 <= nj < n:
+
+                    diff = abs(
+                        mat[ni][nj] - mat[src[0]][src[1]]
+                    )
+
+                    new_effort = max(d, diff)
+
+                    if new_effort < dist[ni][nj]:
+
+                        dist[ni][nj] = new_effort
+
+                        h.heappush(
+                            q, (new_effort, (ni,nj))
+                        )
+
+        return -1
