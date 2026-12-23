@@ -1,0 +1,34 @@
+Bellman Ford
+
+Given a weighted graph with V vertices numbered from 0 to V-1 and edges, represented by a 2d array edges[][], where edges[i] = [u, v, w] represents a direct edge from node u to v having w edge weight. You are also given a source vertex src.
+Compute the shortest distances from the src to all other vertices. If a vertex is unreachable from the src, its distance should be marked as 108. Additionally, if the graph contains a negative weight cycle, return [-1] to indicate that shortest paths cannot be reliably computed.
+
+SOLUTION:=
+class Solution:
+    def bellmanFord(self, V, edges, src):
+        #code here
+        
+
+        INF = 10**8
+
+        distances = [INF]*V
+        distances[src] = 0
+
+        for _ in range(V):
+            for edge in edges:
+                u = edge[0]
+                v = edge[1]
+                w = edge[2]
+
+                if distances[u] != INF and distances[u]+w < distances[v]:
+                    distances[v] = distances[u] + w
+
+        for edge in edges:
+                u = edge[0]
+                v = edge[1]
+                w = edge[2]
+
+                if distances[u] != INF and distances[u]+w < distances[v]:
+                    return [-1]
+
+        return distances
